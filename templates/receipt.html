@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Bill #{{ bill_id }}{% endblock %}
+{% block content %}
+<section class="receipt-wrap">
+  <div class="receipt-head">
+    <div><p class="eyebrow">TRANSACTION COMPLETE</p><h1>Bill generated</h1><p class="muted">A category-wise discount summary is ready.</p></div>
+    <div class="success-mark">✓</div>
+  </div>
+  <div class="receipt" id="receipt">
+    <div class="receipt-brand"><span class="brand-mark">S</span><div><strong>SmartMall</strong><small>SHOPPING BILL</small></div></div>
+    <div class="receipt-meta"><span>Receipt #{{ "%05d"|format(bill_id) }}</span><span>{{ created_at }}</span></div>
+    <p class="customer-line">Customer <strong>{{ customer_name }}</strong></p>
+    <div class="receipt-table">
+      <div class="table-row table-head"><span>Category</span><span>Original</span><span>Discount</span><span>Payable</span></div>
+      {% for category, bill in category_bills.items() %}
+      <div class="table-row"><strong>{{ category }}</strong><span>₹{{ "{:,.2f}".format(bill.original) }}</span><span class="discount-value">−₹{{ "{:,.2f}".format(bill.discount) }}</span><strong>₹{{ "{:,.2f}".format(bill.payable) }}</strong></div>
+      {% endfor %}
+    </div>
+    <div class="totals">
+      <div><span>Original total</span><strong>₹{{ "{:,.2f}".format(original_total) }}</strong></div>
+      <div><span>Total savings</span><strong class="discount-value">−₹{{ "{:,.2f}".format(discount_total) }}</strong></div>
+      <div class="grand-total"><span>Amount to pay</span><strong>₹{{ "{:,.2f}".format(payable_total) }}</strong></div>
+    </div>
+    <p class="receipt-thanks">Thank you for shopping with SmartMall.</p>
+  </div>
+  <div class="receipt-actions"><button class="primary-btn" onclick="window.print()">Print / Save PDF <span>↗</span></button><a class="secondary-btn" href="{{ url_for('index') }}">Create another bill</a></div>
+</section>
+{% endblock %}

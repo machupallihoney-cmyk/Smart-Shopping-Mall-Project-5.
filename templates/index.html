@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Create bill{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">RETAIL BILLING WORKSPACE</p>
+    <h1>Shopping made simple.<br><span>Billing made smart.</span></h1>
+    <p class="hero-copy">Create a clear, category-wise bill with automatic discount calculation and saved transaction history.</p>
+  </div>
+  <div class="hero-badge"><div class="badge-icon">%</div><strong>{{ rate|int }}%</strong><span>eligible discount</span></div>
+</section>
+
+<section class="rule-strip">
+  <div class="rule-symbol">i</div>
+  <div><strong>Discount policy</strong><p>Each category gets {{ rate|int }}% off only when its individual shopping amount is more than ₹{{ "{:,.0f}".format(limit) }}. The categories are assessed separately.</p></div>
+</section>
+
+<form class="billing-form" method="post" action="{{ url_for('index') }}">
+  <div class="section-heading"><div><p class="eyebrow">NEW TRANSACTION</p><h2>Customer & shopping details</h2></div><span class="step-tag">01 / BILLING</span></div>
+  <label class="field-label" for="customer_name">Customer name</label>
+  <input class="text-input" id="customer_name" name="customer_name" placeholder="Enter customer name" maxlength="80" required>
+
+  <div class="category-grid">
+    <div class="category-card men-card">
+      <div class="category-top"><span class="category-icon">M</span><span class="category-caption">CATEGORY 01</span></div>
+      <h3>Men's</h3><p>Clothing, footwear & accessories</p>
+      <label class="field-label" for="men_amount">Shopping amount (₹)</label>
+      <input class="text-input amount-input" id="men_amount" name="men_amount" type="number" min="0" step="0.01" placeholder="e.g. 15000" required>
+      <div class="mini-rule">15% discount above ₹10,000</div>
+    </div>
+    <div class="category-card women-card">
+      <div class="category-top"><span class="category-icon">W</span><span class="category-caption">CATEGORY 02</span></div>
+      <h3>Women's</h3><p>Clothing, footwear & accessories</p>
+      <label class="field-label" for="women_amount">Shopping amount (₹)</label>
+      <input class="text-input amount-input" id="women_amount" name="women_amount" type="number" min="0" step="0.01" placeholder="e.g. 12000" required>
+      <div class="mini-rule">15% discount above ₹10,000</div>
+    </div>
+    <div class="category-card kids-card">
+      <div class="category-top"><span class="category-icon">K</span><span class="category-caption">CATEGORY 03</span></div>
+      <h3>Kids</h3><p>Clothing, footwear & accessories</p>
+      <label class="field-label" for="kids_amount">Shopping amount (₹)</label>
+      <input class="text-input amount-input" id="kids_amount" name="kids_amount" type="number" min="0" step="0.01" placeholder="e.g. 8000" required>
+      <div class="mini-rule">15% discount above ₹10,000</div>
+    </div>
+  </div>
+  <div class="form-bottom"><p>All three category bills will be calculated independently.</p><button class="primary-btn" type="submit">Generate bill <span>→</span></button></div>
+</form>
+{% endblock %}

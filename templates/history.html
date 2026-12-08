@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Bill history{% endblock %}
+{% block content %}
+<section class="history-head"><p class="eyebrow">TRANSACTION RECORDS</p><h1>Bill history</h1><p class="muted">Latest 100 bills saved in the local SQLite database.</p></section>
+<div class="history-card">
+  {% if bills %}
+  <div class="history-table">
+    <div class="history-row history-header"><span>Receipt</span><span>Customer</span><span>Date</span><span>Discount</span><span>Payable</span></div>
+    {% for bill in bills %}
+    <div class="history-row"><strong>#{{ "%05d"|format(bill.id) }}</strong><span>{{ bill.customer_name }}</span><span>{{ bill.created_at }}</span><span class="discount-value">₹{{ "{:,.2f}".format(bill.discount_total) }}</span><strong>₹{{ "{:,.2f}".format(bill.payable_total) }}</strong></div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><div>▤</div><h3>No bills yet</h3><p>Your completed transactions will appear here.</p><a class="primary-btn" href="{{ url_for('index') }}">Create first bill →</a></div>
+  {% endif %}
+</div>
+{% endblock %}
